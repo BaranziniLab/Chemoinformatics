@@ -1,0 +1,26 @@
+{
+  "name": "chemoinformaticsagent",
+  "display_name": "ChemoinformaticsAgent",
+  "description": "MCP helper for RDKit, datamol, DeepChem, molecule hygiene, descriptors, ADMET planning, and guarded local chemoinformatics command execution.",
+  "version": "0.1.0",
+  "entry_point": "chemoinformaticsagent",
+  "repository": "https://github.com/BaranziniLab/ChemoinformaticsAgent",
+  "license": "Apache-2.0",
+  "tools_count": 6,
+  "env_vars": [
+    {
+      "key": "CHEMOINFORMATICS_LOG_LEVEL",
+      "required": false,
+      "auto_propagate": true,
+      "default": "INFO",
+      "description": "Logging level",
+      "secret": false
+    }
+  ],
+  "skills": [
+    {
+      "name": "chemoinformatics-toolkit",
+      "description": "Use ChemoinformaticsAgent for chemoinformatics tooling workflows, provenance, and guarded tool/API access."
+    }
+  ]
+}
