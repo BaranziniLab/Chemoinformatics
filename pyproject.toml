@@ -4,16 +4,18 @@ build-backend = "hatchling.build"
 
 [project]
 name = "chemoinformaticsagent"
-version = "0.1.0"
-description = "MCP helper for RDKit, datamol, DeepChem, molecule hygiene, descriptors, ADMET planning, and guarded local chemoinformatics command execution."
+version = "0.2.0"
+description = "Compute molecular descriptors, fingerprint similarity, substructure matches and standardised structures locally with RDKit, and look up compounds in PubChem and ChEMBL. No key needed."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "Baranzini Lab", email = "wanjun.gu@ucsf.edu"}]
 requires-python = ">=3.11"
 dependencies = [
-    "fastmcp>=2.11.2",
-    "httpx>=0.28.1",
-    "pydantic>=2.11.7",
+    "fastmcp>=4.0,<5",
+    "httpx>=0.28.1,<1",
+    "pydantic>=2.11.7,<3",
+    "rdkit==2026.9.2; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "rdkit==2025.9.3; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
 
 [project.scripts]
@@ -23,6 +25,7 @@ chemoinformaticsagent = "chemoinformaticsagent.cli:main"
 packages = ["src/chemoinformaticsagent"]
 
 [tool.uv]
+# cryptography (pulled in by fastmcp) has no Intel Mac wheels from 49 on.
 constraint-dependencies = [
     "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]

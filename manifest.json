@@ -1,8 +1,8 @@
 {
   "name": "chemoinformaticsagent",
   "display_name": "ChemoinformaticsAgent",
-  "description": "MCP helper for RDKit, datamol, DeepChem, molecule hygiene, descriptors, ADMET planning, and guarded local chemoinformatics command execution.",
-  "version": "0.1.0",
+  "description": "Compute molecular descriptors, fingerprint similarity, substructure matches and standardised structures locally with RDKit, and look up compounds in PubChem and ChEMBL. No key needed.",
+  "version": "0.2.0",
   "entry_point": "chemoinformaticsagent",
   "repository": "https://github.com/BaranziniLab/ChemoinformaticsAgent",
   "license": "Apache-2.0",
@@ -20,7 +20,7 @@
   "skills": [
     {
       "name": "chemoinformatics-toolkit",
-      "description": "Use ChemoinformaticsAgent for chemoinformatics tooling workflows, provenance, and guarded tool/API access."
+      "description": "How to call ChemoinformaticsAgent's tools: RDKit descriptors, similarity, substructure and standardisation computed locally, and PubChem and ChEMBL lookups."
     }
   ]
 }

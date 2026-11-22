@@ -1,21 +1,53 @@
 ---
 name: chemoinformatics-toolkit
-description: Use ChemoinformaticsAgent when working with chemoinformatics tooling data, APIs, local tools, provenance, or reproducibility checks from inside BioRouter.
-license: Apache-2.0
-user-invocable: false
+description: "How to call ChemoinformaticsAgent's tools: RDKit descriptors, similarity, substructure and standardisation computed locally, and PubChem and ChEMBL lookups."
 ---
 
-# ChemoinformaticsAgent Skill
+# Calling ChemoinformaticsAgent
 
-Use this extension for compound lookup, descriptor planning, molecule standardization checks, and explicitly approved local cheminformatics scripts.
+This skill says how to call the ChemoinformaticsAgent extension's tools. For the method itself
+(descriptor choice, ADMET reasoning, virtual screening design), use the BAAM skill `chemoinformatics`.
 
-## Operating rules
+## Tools
 
-- Start with `get_chemoinformaticsagent_status` to confirm configured API targets, optional credentials, and command availability.
-- Use `list_chemoinformaticsagent_api_targets` before constructing API paths.
-- Prefer read-only `GET` API calls while exploring.
-- Do not use mutation-capable API methods unless the user explicitly approves the exact platform, resource, and expected side effect.
-- Use `plan_chemoinformaticsagent_command` before local or remote execution.
-- Do not run `run_chemoinformaticsagent_command` unless the user has approved the exact command, arguments, working directory, and side effects.
-- Preserve accession IDs, DOIs, PMIDs, PMCID, versions, timestamps, file paths, command lines, and URLs in final reports.
-- Never print API tokens, passwords, bearer headers, cookies, SSH keys, or session secrets.
+Local, with RDKit, no network call and no approval needed:
+
+- `chem_descriptors`: identity (canonical SMILES, InChI, InChIKey), formula, molecular weight,
+  exact mass, Crippen cLogP, TPSA, H-bond donors and acceptors, rotatable bonds, rings, fraction
+  Csp3, stereocentres, QED, Lipinski violations and the Veber check. Set `include_all_rdkit` for
+  every RDKit 2D descriptor (at most 50 molecules).
+- `chem_similarity`: ranks candidates against a query by Morgan (ECFP4-like by default), feature
+  Morgan, RDKit, atom pair or MACCS fingerprints, with Tanimoto or Dice.
+- `chem_substructure`: which structures contain a SMARTS (or SMILES) pattern, with match counts and
+  atom indices.
+- `chem_standardize`: RDKit MolStandardize cleanup, parent fragment (drops salts and solvents),
+  neutralisation and canonical tautomer, with the standardised SMILES and InChIKey.
+
+Every structure is SMILES or an InChI string starting with `InChI=`, or an object
+`{"id": "...", "structure": "..."}` so results carry your labels. A structure RDKit cannot
+parse is listed under `unparsed` instead of failing the call. Up to 500 molecules per call for
+descriptors and standardisation, 5,000 for similarity and substructure.
+
+Lookups, read only:
+
+- `chem_status`: which targets exist and their routes.
+- `chem_get` with `target`:
+  - `pubchem`: PUG REST, for example `/compound/name/aspirin/property/MolecularFormula,MolecularWeight,IsomericSMILES,InChIKey/JSON`,
+    or `/compound/smiles/cids/JSON` with `query: {"smiles": "..."}` (put a SMILES in `query`,
+    never in the path, because `/`, `\` and `#` in SMILES break paths).
+  - `pubchem_view`: PUG View annotations, for example `/data/compound/2244/JSON`.
+  - `chembl`: the ChEMBL web services, for example `/molecule/CHEMBL25.json`,
+    `/molecule.json` with `query: {"molecule_structures__standard_inchi_key": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"}`,
+    `/activity.json` with `query: {"molecule_chembl_id": "CHEMBL25", "limit": 20}`, and
+    `/similarity.json` with `query: {"smiles": "...", "similarity": 70, "limit": 10}` for the nearest ChEMBL compounds.
+
+## Rules
+
+- Compute locally first; look up only what RDKit cannot tell you (identifiers, measured activity,
+  literature-backed annotations).
+- Standardise structures from different sources before comparing them, and compare by InChIKey.
+- Keep PubChem CIDs, ChEMBL ids, assay ids and the RDKit fingerprint settings in any report.
+- PubChem asks for no more than five requests a second; batch identifiers in one request where the
+  route allows a comma separated list.
+- This extension runs no local command and holds no credential. Use the Developer shell for
+  scripts.

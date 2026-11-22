@@ -1,0 +1,53 @@
+{
+  "kit_spec": 1,
+  "service": "chem",
+  "service_title": "PubChem and ChEMBL",
+  "kind": "adapter",
+  "log_level_env": "CHEMOINFORMATICS_LOG_LEVEL",
+  "instructions": "ChemoinformaticsAgent computes with RDKit in process: chem_descriptors, chem_similarity, chem_substructure and chem_standardize take SMILES or InChI strings (or objects with id and structure), make no network call and need no approval. Use them before any lookup. For identifiers, measured activities and annotations, chem_get reads PubChem PUG REST (target pubchem), PubChem PUG View (pubchem_view) and ChEMBL (chembl). Put a SMILES in query (for example /compound/smiles/cids/JSON with query smiles=...), never in the path. PubChem allows about five requests a second.",
+  "targets": [
+    {
+      "name": "pubchem",
+      "title": "PubChem PUG REST",
+      "base_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+      "get_routes": [
+        "/**"
+      ],
+      "max_response_bytes": 5000000,
+      "documentation": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+      "examples": [
+        "/compound/name/aspirin/property/MolecularFormula,MolecularWeight,IsomericSMILES,InChIKey/JSON",
+        "/compound/smiles/cids/JSON"
+      ]
+    },
+    {
+      "name": "pubchem_view",
+      "title": "PubChem PUG View annotations",
+      "base_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view",
+      "get_routes": [
+        "/**"
+      ],
+      "max_response_bytes": 10000000,
+      "documentation": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-view",
+      "examples": [
+        "/data/compound/2244/JSON"
+      ]
+    },
+    {
+      "name": "chembl",
+      "title": "ChEMBL web services",
+      "base_url": "https://www.ebi.ac.uk/chembl/api/data",
+      "get_routes": [
+        "/**"
+      ],
+      "max_response_bytes": 5000000,
+      "documentation": "https://chembl.gitbook.io/chembl-interface-documentation/web-services",
+      "examples": [
+        "/molecule/CHEMBL25.json",
+        "/activity.json"
+      ]
+    }
+  ],
+  "id": "chemoinformaticsagent",
+  "display_name": "ChemoinformaticsAgent"
+}
