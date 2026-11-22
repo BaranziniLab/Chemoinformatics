@@ -7,7 +7,7 @@ Current version: **0.2.0**
 The extension computes with RDKit locally (`chem_descriptors`, `chem_similarity`, `chem_substructure`, `chem_standardize`: no network call, read only) and reads PubChem and ChEMBL through the kit's `chem_get`. It holds no credential and runs no local command; the 0.1.0 command runner is gone.
 
 This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
-1.0.0. Install it from BAAM in Biorouter, or from a file:
+1.0.1. Install it from BAAM in Biorouter, or from a file:
 
 ```bash
 biorouter extension install dist/chemoinformaticsagent.brxt
