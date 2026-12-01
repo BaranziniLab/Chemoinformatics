@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "chemoinformaticsagent"
-version = "0.2.0"
+version = "0.2.1"
 description = "Compute molecular descriptors, fingerprint similarity, substructure matches and standardised structures locally with RDKit, and look up compounds in PubChem and ChEMBL. No key needed."
 readme = "README.md"
 license = {text = "Apache-2.0"}

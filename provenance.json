@@ -1,0 +1,166 @@
+{
+  "kit_provenance": 1,
+  "copyright": "Copyright 2026 Baranzini Lab, University of California, San Francisco",
+  "source": {
+    "origin": "in-house",
+    "upstreams": [
+      {
+        "kind": "package",
+        "repo": "rdkit/rdkit",
+        "display": "RDKit",
+        "url": "https://github.com/rdkit/rdkit",
+        "path": null,
+        "commit": null,
+        "version": "2026.09.2",
+        "licence": "BSD-3-Clause",
+        "copyright": "Copyright (c) 2006-2015, Rational Discovery LLC, Greg Landrum, and Julie Penzotti and others",
+        "copyright_note": "credit is the holder its license.txt names; RDKit publishes no shorter form such as 'Greg Landrum and contributors'; licence read at Release_2026_09_2 and at Release_2025_09_3, which name the same holder",
+        "credit": "Rational Discovery LLC, Greg Landrum, and Julie Penzotti and others",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: rdkit 2026.9.2, or 2025.9.3 on Intel Macs, where 2026.9.2 publishes no wheel; the local chem_descriptors, chem_similarity, chem_substructure and chem_standardize tools compute with it",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "PrefectHQ/fastmcp",
+        "display": "FastMCP",
+        "url": "https://github.com/PrefectHQ/fastmcp",
+        "path": null,
+        "commit": null,
+        "version": "4.2.4",
+        "licence": "Apache-2.0",
+        "copyright": null,
+        "copyright_note": "its LICENSE (the wheel's, read at 4.2.3 and 4.2.4, the same text) is the Apache License 2.0 with no holder named; its README credits Prefect as the team that builds it",
+        "credit": "Prefect",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the MCP server framework the adapter runs on",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "encode/httpx",
+        "display": "HTTPX",
+        "url": "https://github.com/encode/httpx",
+        "path": null,
+        "commit": null,
+        "version": "0.28.1",
+        "licence": "BSD-3-Clause",
+        "copyright": "Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).",
+        "copyright_note": "licence read at 0.28.1, the wheel's LICENSE.md",
+        "credit": "Encode OSS Ltd",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the HTTP client the kit's safe_http sends every request with",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "pydantic/pydantic",
+        "display": "Pydantic",
+        "url": "https://github.com/pydantic/pydantic",
+        "path": null,
+        "commit": null,
+        "version": "2.13.4",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors.",
+        "copyright_note": "licence read at 2.13.4, the wheel's LICENSE",
+        "credit": "Pydantic Services Inc. and individual contributors",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the schemas of the tools' arguments",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "modelcontextprotocol/python-sdk",
+        "display": "MCP Python SDK",
+        "name": "mcp",
+        "url": "https://github.com/modelcontextprotocol/python-sdk",
+        "path": null,
+        "commit": null,
+        "version": "2.3.0",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2024 Anthropic, PBC",
+        "copyright_note": "licence read at 2.3.0, the wheel's LICENSE (the PyPI package is mcp); its package metadata names Model Context Protocol a Series of LF Projects, LLC. as author",
+        "credit": "Anthropic, PBC",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the MCP types (mcp.types) the kit's tools return and annotate; FastMCP installs it",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      }
+    ],
+    "ideas_from": [],
+    "data_and_services": [
+      {
+        "kind": "service",
+        "name": "PubChem PUG REST (pubchem.ncbi.nlm.nih.gov/rest/pug)",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+        "terms": "NCBI names PubChem among its resources that hold material contributed or licensed by others and possibly under copyright, whose holders' terms apply to reproduction, redistribution and commercial use; NCBI itself places no restrictions on the molecular data it holds (NCBI policies page, https://www.ncbi.nlm.nih.gov/home/about/policies/, read 2026-11-27). PubChem's own usage policy page renders only in a browser and was not read",
+        "credit": "National Center for Biotechnology Information, US National Library of Medicine",
+        "cite": null,
+        "how": "read at run time"
+      },
+      {
+        "kind": "service",
+        "name": "PubChem PUG View (pubchem.ncbi.nlm.nih.gov/rest/pug_view)",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view",
+        "terms": "NCBI names PubChem among its resources that hold material contributed or licensed by others and possibly under copyright, whose holders' terms apply to reproduction, redistribution and commercial use; NCBI itself places no restrictions on the molecular data it holds (NCBI policies page, https://www.ncbi.nlm.nih.gov/home/about/policies/, read 2026-11-27). PubChem's own usage policy page renders only in a browser and was not read",
+        "credit": "National Center for Biotechnology Information, US National Library of Medicine",
+        "cite": null,
+        "how": "read at run time"
+      },
+      {
+        "kind": "service",
+        "name": "ChEMBL API (www.ebi.ac.uk/chembl/api/data)",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "terms": "ChEMBL data is provided under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0); attribution is required and share-alike applies to adaptations; terms: https://www.ebi.ac.uk/chembl/ (as BioMCP 0.9.3's source inventory records it, reviewed 2026-09-27)",
+        "credit": "EMBL-EBI",
+        "cite": null,
+        "how": "read at run time"
+      }
+    ],
+    "references": [],
+    "refused_sources": [],
+    "changes": null,
+    "built_with": "brxt-adapter-kit 1.1.0"
+  },
+  "contributors": [
+    {
+      "name": "Wanjun Gu",
+      "affiliation": "Baranzini Lab, UCSF",
+      "role": "author"
+    }
+  ]
+}

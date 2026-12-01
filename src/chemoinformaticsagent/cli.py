@@ -1,4 +1,4 @@
-"""Command line entry point for ChemoinformaticsAgent (the manifest's entry_point)."""
+"""Command line entry point for Chemoinformatics (the manifest's entry_point)."""
 
 from chemoinformaticsagent.server import main
 
