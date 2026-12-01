@@ -1,7 +1,8 @@
 {
-  "kit_version": "1.0.1",
+  "kit_version": "1.1.0",
   "files": {
-    "src/chemoinformaticsagent/_kit/__init__.py": "760431ac2b58ee1708b84e680c1336af54031a701f355a7c799e9c2f474e59a1",
+    "src/chemoinformaticsagent/_kit/__init__.py": "fc7b8bffffda1cebec197b58ebb219bec68ec73b824fe4af3606f9f73d53fa2a",
+    "src/chemoinformaticsagent/_kit/provenance.py": "587b1a4ec2f92843f7a377a2cedd9066bd03db28781e4fed9a0d7a15a88b0e7c",
     "src/chemoinformaticsagent/_kit/safe_http.py": "199197d7671c4edf05e35a49ed60d1a72bb2a11979bc25ecb4efda0b1e88166d",
     "src/chemoinformaticsagent/_kit/spec.py": "b5ca55ebb99f38a1ea932fcb3347bbde20a1c186b04a55bcb25e4596153ad797",
     "src/chemoinformaticsagent/_kit/tools.py": "5801e4a5d0f90edf9e91bd89f86a6b6e07fc7955bcb168221ce6dd7f99446bb3",

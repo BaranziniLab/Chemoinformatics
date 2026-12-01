@@ -1,12 +1,52 @@
-ChemoinformaticsAgent
+Chemoinformatics
 Copyright 2026 Baranzini Lab, University of California, San Francisco
 
 Licensed under the Apache License, Version 2.0.
 
-Built with the Biorouter BRXT adapter kit 1.0.1 (Apache-2.0), whose
+Built with the Biorouter BRXT adapter kit 1.1.0 (Apache-2.0), whose
 files are vendored under src/chemoinformaticsagent/_kit/ and tests/kit_testing/.
 
-Third-party software installed with this extension (not bundled; uv installs it from PyPI):
-- RDKit 2026.9.2 (2025.9.3 on Intel Macs, where 2026.9 publishes no wheel),
-  BSD-3-Clause, Copyright (c) 2006-2015 Rational Discovery LLC, Greg Landrum,
-  and Julie Penzotti and others. https://github.com/rdkit/rdkit
+Components
+
+This extension copies from, bundles, launches or depends on the components
+below, as each one's first line says. Each keeps its own copyright and licence.
+
+* RDKit, version 2026.09.2, installed as a dependency
+  https://github.com/rdkit/rdkit
+  Copyright (c) 2006-2015, Rational Discovery LLC, Greg Landrum, and Julie Penzotti and others
+  Licence: BSD-3-Clause
+  Credit: Rational Discovery LLC, Greg Landrum, and Julie Penzotti and others
+  Python dependency: rdkit 2026.9.2, or 2025.9.3 on Intel Macs, where 2026.9.2 publishes no wheel; the local chem_descriptors, chem_similarity, chem_substructure and chem_standardize tools compute with it
+
+* FastMCP, version 4.2.4, installed as a dependency
+  https://github.com/PrefectHQ/fastmcp
+  Copyright: no copyright line recorded
+  Licence: Apache-2.0
+  Credit: Prefect
+  Python dependency: the MCP server framework the adapter runs on
+
+* HTTPX, version 0.28.1, installed as a dependency
+  https://github.com/encode/httpx
+  Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).
+  Licence: BSD-3-Clause
+  Credit: Encode OSS Ltd
+  Python dependency: the HTTP client the kit's safe_http sends every request with
+
+* Pydantic, version 2.13.4, installed as a dependency
+  https://github.com/pydantic/pydantic
+  Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors.
+  Licence: MIT
+  Credit: Pydantic Services Inc. and individual contributors
+  Python dependency: the schemas of the tools' arguments
+
+* MCP Python SDK, version 2.3.0, installed as a dependency
+  https://github.com/modelcontextprotocol/python-sdk
+  Copyright (c) 2024 Anthropic, PBC
+  Licence: MIT
+  Credit: Anthropic, PBC
+  Python dependency: the MCP types (mcp.types) the kit's tools return and annotate; FastMCP installs it
+
+Sources, data and services, and the people behind them: the "Provenance and
+credits" section of README.md.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.

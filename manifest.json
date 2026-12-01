@@ -1,8 +1,8 @@
 {
   "name": "chemoinformaticsagent",
-  "display_name": "ChemoinformaticsAgent",
+  "display_name": "Chemoinformatics",
   "description": "Compute molecular descriptors, fingerprint similarity, substructure matches and standardised structures locally with RDKit, and look up compounds in PubChem and ChEMBL. No key needed.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "entry_point": "chemoinformaticsagent",
   "repository": "https://github.com/BaranziniLab/ChemoinformaticsAgent",
   "license": "Apache-2.0",
@@ -22,5 +22,10 @@
       "name": "chemoinformatics-toolkit",
       "description": "How to call ChemoinformaticsAgent's tools: RDKit descriptors, similarity, substructure and standardisation computed locally, and PubChem and ChEMBL lookups."
     }
-  ]
+  ],
+  "credits": {
+    "origin": "in-house",
+    "line": "Made by the Baranzini Lab (Wanjun Gu, UCSF).",
+    "curated_by": "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
+  }
 }
