@@ -1,8 +1,10 @@
 # Chemoinformatics
 
+A Biorouter extension for RDKit, PubChem and ChEMBL.
+
 Compute molecular descriptors, fingerprint similarity, substructure matches and standardised structures locally with RDKit, and look up compounds in PubChem and ChEMBL. No key needed.
 
-Current version: **0.2.1**
+Current version: **0.2.2**
 
 The extension computes with RDKit locally (`chem_descriptors`, `chem_similarity`, `chem_substructure`, `chem_standardize`: no network call, read only) and reads PubChem and ChEMBL through the kit's `chem_get`. It holds no credential and runs no local command; the 0.1.0 command runner is gone.
 
